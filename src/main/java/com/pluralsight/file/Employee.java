@@ -27,17 +27,4 @@ public class Employee {
     public double getPayRate() {
         return payRate;
 
-    } //SETTER
-    public void setEmployeeId(int employeeId) {
-        this.employeeId = employeeId;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public void setHoursWorked(float hoursWorked) {
-        this.hoursWorked = hoursWorked;
-    }
-    public void setPayRate(double payRate) {
-        this.payRate = payRate;
-    }
-}
+}}

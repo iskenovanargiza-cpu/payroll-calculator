@@ -1,16 +1,26 @@
 package com.pluralsight.file;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.util.Scanner;
 
 public class main {
     public static void main(String[] args) {
 
         try {
-            FileReader file = new FileReader("src/main/java/com/pluralsight/file/employees.csv");
+            Scanner userInput = new Scanner(System.in);
+            System.out.print("Enter the name of the file employee file to process: ");
+            String employeesFile = userInput.nextLine();
+            System.out.println("Enter the name of the payroll file to create: ");
+            String payrollFile = userInput.nextLine();
+
+            FileReader file = new FileReader("src/main/java/com/pluralsight/file/"+ employeesFile);
             BufferedReader bufReader = new BufferedReader(file);
+            bufReader.readLine();
+            FileWriter fileWriter = new FileWriter("src/main/java/com/pluralsight/file/"+ payrollFile);
+            BufferedWriter bufWriter = new BufferedWriter(fileWriter);
+
             String list;
+
             while ((list = bufReader.readLine()) != null) {
                 String [] employeeSplit  = list.split("\\|");
 
@@ -20,18 +30,16 @@ public class main {
                 double payEmployee = Double.parseDouble(employeeSplit[3]);
 
                 Employee employee = new Employee(id,name,hoursEmployee,payEmployee);
-                System.out.printf("Id: %d , Name: %s, Gross pay: %.2f'" , employee.getEmployeeId(),employee.getName(), employee.getGrossPay());
+
+                bufWriter.write( employee.getEmployeeId() + "|" + employee.getName() + "|" + employee.getGrossPay());
+                bufWriter.newLine();
+
             }
             bufReader.close();
+            bufWriter.close();
 
         } catch (IOException err) {
-            err.printStackTrace();
+            System.out.println(err.getMessage());
         }
-
-
-
-
-
-
     }
 }
